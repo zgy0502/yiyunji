@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== 国风主题变量 ========== */
+:root {
+  --background: #faf8f2;
+  --foreground: #2d2a24;
+  --card: #ffffff;
+  --card-foreground: #2d2a24;
+  --primary: #3d6b6b;
+  --primary-foreground: #faf8f2;
+  --secondary: #c45a3a;
+  --secondary-foreground: #faf8f2;
+  --muted: #f0ede6;
+  --muted-foreground: #7a756e;
+  --accent: #e8dcc8;
+  --accent-foreground: #2d2a24;
+  --destructive: #c45a3a;
+  --destructive-foreground: #faf8f2;
+  --border: #e0d8cc;
+  --input: #e0d8cc;
+  --ring: #3d6b6b;
+  --radius: 0.5rem;
+  --sidebar-background: 0 0% 98%;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: 220 13% 91%;
+  --sidebar-ring: 217.2 91.2% 59.8%;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: "Noto Sans SC", "Source Han Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 国风字体类 */
+.font-cn-serif {
+  font-family: "Noto Serif SC", "Source Han Serif SC", serif;
+}
+
+/* ========== 自定义滚动条 ========== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0ede6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b3c7c7;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #86a8a8;
+}
+
+/* ========== 国风装饰线条 ========== */
+@layer components {
+  .chinese-divider {
+    @apply relative flex items-center justify-center my-8;
+  }
+
+  .chinese-divider::before,
+  .chinese-divider::after {
+    content: "";
+    @apply h-px flex-1 bg-ink-200;
+  }
+
+  .chinese-divider-text {
+    @apply px-4 text-ink-500 font-cn-serif text-sm;
+  }
+
+  .chinese-border {
+    @apply border border-ink-200/60 rounded-md;
+  }
+
+  .chinese-card {
+    @apply bg-white/80 backdrop-blur-sm border border-ink-100/60 rounded-lg shadow-sm hover:shadow-md transition-all duration-300;
+  }
+
+  .chinese-btn-primary {
+    @apply bg-ink-500 hover:bg-ink-600 text-white px-6 py-2 rounded-md transition-all duration-200 font-medium;
+  }
+
+  .chinese-btn-secondary {
+    @apply border border-ink-300 text-ink-600 hover:bg-ink-50 px-6 py-2 rounded-md transition-all duration-200 font-medium;
+  }
+
+  .chinese-btn-cinnabar {
+    @apply bg-cinnabar-500 hover:bg-cinnabar-600 text-white px-6 py-2 rounded-md transition-all duration-200 font-medium;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-cn-serif text-ink-700 text-center mb-2;
+  }
+
+  .section-subtitle {
+    @apply text-ink-400 text-sm md:text-base text-center mb-8 max-w-2xl mx-auto;
+  }
+
+  .fade-in-section {
+    @apply opacity-0 translate-y-4 transition-all duration-700;
+  }
+
+  .fade-in-section.visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+/* ========== 墨迹动画 ========== */
+.ink-decoration {
+  position: relative;
+}
+
+.ink-decoration::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #3d6b6b, transparent);
+  border-radius: 2px;
+}
+
+/* 毛玻璃效果 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(224, 216, 204, 0.5);
+}
+
+/* 加载骨架屏 */
+.skeleton {
+  @apply bg-ink-100 animate-pulse rounded;
+}
+
+/* 响应式容器 */
+.page-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+}
+
+/* 确保图片占位不拉伸 */
+.img-placeholder {
+  @apply bg-ink-100 flex items-center justify-center text-ink-300;
+}
+
+/* 手机端底部安全区 */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
